@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <rect width="800" height="520" fill="#F2EFE9"/>
+  <rect x="60" y="60" width="680" height="400" rx="16" fill="#FFFFFF" stroke="#E2DDD5" stroke-width="2"/>
+  <rect x="110" y="100" width="220" height="140" rx="8" fill="#E8F1F5" stroke="#CBD5E1" stroke-width="2"/>
+  <line x1="220" y1="100" x2="220" y2="240" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="440" y="100" width="220" height="52" rx="8" fill="#F8F7F4" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="460" y="136" width="180" height="6" rx="3" fill="#94A3B8"/>
+  <rect x="110" y="290" width="380" height="120" rx="12" fill="#C85A32" fill-opacity="0.14" stroke="#C85A32" stroke-width="2"/>
+  <rect x="130" y="275" width="90" height="36" rx="8" fill="#FFFFFF" stroke="#C85A32" stroke-width="2"/>
+  <rect x="235" y="275" width="90" height="36" rx="8" fill="#FFFFFF" stroke="#C85A32" stroke-width="2"/>
+  <rect x="520" y="250" width="140" height="160" rx="10" fill="#EAE6DF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="400" y="492" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="600" fill="#5B6470">Kamar Deluxe AC — Ibba Kos</text>
+</svg>

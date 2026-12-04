@@ -1,0 +1,177 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  email        String?  @unique
+  passwordHash String
+  role         String   @default("tenant") // "admin" | "tenant"
+  isActive     Boolean  @default(true)
+  portalToken  String?  @unique
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  tenant   Tenant?
+  expenses Expense[]
+}
+
+model Room {
+  id           String   @id @default(cuid())
+  roomNumber   String   @unique
+  type         String
+  floor        Int      @default(1)
+  priceMonthly Int
+  status       String   @default("kosong") // "kosong" | "dihuni"
+  facilities   String   // JSON array of strings
+  description  String
+  images       String   // JSON array of image URLs
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  contracts  Contract[]
+  complaints Complaint[]
+  inquiries  Inquiry[]
+
+  @@index([status])
+}
+
+model Tenant {
+  id               String   @id @default(cuid())
+  userId           String?  @unique
+  fullName         String
+  phone            String
+  nik              String?
+  emergencyContact String?
+  notes            String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  user       User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  contracts  Contract[]
+  complaints Complaint[]
+}
+
+model Contract {
+  id            String   @id @default(cuid())
+  roomId        String
+  tenantId      String
+  startDate     DateTime
+  endDate       DateTime
+  contractPrice Int
+  billingPeriod String   @default("bulanan") // "bulanan" | "triwulan" | "tahunan"
+  status        String   @default("aktif")   // "aktif" | "berakhir"
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  room     Room      @relation(fields: [roomId], references: [id])
+  tenant   Tenant    @relation(fields: [tenantId], references: [id])
+  invoices Invoice[]
+
+  @@index([status])
+  @@index([endDate])
+}
+
+model Invoice {
+  id              String   @id @default(cuid())
+  contractId      String
+  periodLabel     String
+  periodKey       String
+  dueDate         DateTime
+  amount          Int
+  paidAmount      Int      @default(0)
+  remainingAmount Int
+  status          String   @default("belum_dibayar") // "belum_dibayar" | "menunggu_verifikasi" | "menunggak" | "lunas"
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  contract Contract  @relation(fields: [contractId], references: [id], onDelete: Cascade)
+  payments Payment[]
+
+  @@unique([contractId, periodKey])
+  @@index([status])
+  @@index([dueDate])
+}
+
+model Payment {
+  id           String    @id @default(cuid())
+  invoiceId    String
+  senderName   String
+  transferDate DateTime
+  amount       Int
+  proofUrl     String
+  status       String    @default("menunggu_verifikasi") // "menunggu_verifikasi" | "sah" | "kurang" | "ditolak"
+  adminNote    String?
+  verifiedAt   DateTime?
+  verifiedById String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  invoice Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+  @@index([transferDate])
+}
+
+model Expense {
+  id           String   @id @default(cuid())
+  date         DateTime
+  category     String
+  description  String
+  amount       Int
+  receiptUrl   String
+  recordedById String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  recordedBy User @relation(fields: [recordedById], references: [id])
+
+  @@index([date])
+  @@index([category])
+}
+
+model Complaint {
+  id            String   @id @default(cuid())
+  tenantId      String
+  roomId        String
+  type          String   @default("kerusakan") // "kerusakan" | "saran"
+  title         String
+  category      String
+  description   String
+  photoUrl      String?
+  status        String   @default("menunggu") // "menunggu" | "sedang_diproses" | "selesai"
+  adminResponse String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+  room   Room   @relation(fields: [roomId], references: [id])
+
+  @@index([status])
+  @@index([type])
+}
+
+model SiteSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model Inquiry {
+  id         String   @id @default(cuid())
+  roomId     String
+  name       String
+  whatsapp   String
+  moveInDate DateTime
+  notes      String?
+  status     String   @default("baru") // "baru" | "dihubungi" | "selesai"
+  createdAt  DateTime @default(now())
+
+  room Room @relation(fields: [roomId], references: [id], onDelete: Cascade)
+}

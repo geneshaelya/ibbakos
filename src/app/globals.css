@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #fafafa;
+  --bg-surface: #ffffff;
+  --ink-primary: #111315;
+  --ink-muted: #525866;
+  --accent-terracotta: #c85a32;
+  --accent-terracotta-hover: #b24b26;
+  --border-subtle: rgba(17, 19, 21, 0.08);
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile Emil Kowalski micro-interactions */
+.btn-tactile {
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.btn-tactile:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn-tactile:active:not(:disabled) {
+  transform: scale(0.97) translateY(0);
+}
+
+.card-interactive {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(20, 24, 28, 0.16);
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-enter {
+  animation: modalEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================
+   Scroll motion (beranda)
+   ============================================================ */
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+/* peta tidak "menangkap" scroll selagi halaman bergulir */
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Hero: satu urutan saat halaman dibuka (judul naik per kata, foto terbuka) */
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.word {
+  display: inline-block;
+  animation: wordRise 800ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 60ms + 120ms);
+}
+@keyframes wordRise {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.hero-tile {
+  animation: tileReveal 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes tileReveal {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.hero-fade {
+  animation: heroFade 700ms ease both;
+  animation-delay: var(--d, 600ms);
+}
+@keyframes heroFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Foto dengan parallax dibesarkan sedikit supaya tidak muncul celah */
+[data-parallax] {
+  transform: scale(1.15);
+  will-change: transform;
+}
+
+/* Menyusuri kamar: keadaan awal sebelum GSAP jalan (langkah pertama terlihat) */
+.walk-frame:not(:first-child) {
+  clip-path: inset(100% 0 0 0);
+}
+.walk-text:not(:first-child) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Reduce motion: tidak ada pin atau animasi, semua langkah tampil berurutan */
+@media (prefers-reduced-motion: reduce) {
+  .walk-stage {
+    display: block;
+    height: auto;
+    padding-top: 5.5rem;
+    padding-bottom: 3rem;
+  }
+  .walk-heading {
+    display: block;
+    margin-bottom: 1.5rem;
+  }
+  .walk-frames {
+    display: grid;
+    gap: 1.5rem;
+    background: transparent;
+    border: 0;
+    overflow: visible;
+  }
+  .walk-frame {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: 1rem;
+    clip-path: none !important;
+  }
+  .walk-texts {
+    margin-top: 1.5rem;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .walk-text {
+    position: relative !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  .walk-rail {
+    display: none;
+  }
+  [data-parallax] {
+    transform: none;
+  }
+}
