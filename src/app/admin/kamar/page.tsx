@@ -389,7 +389,7 @@ export default function AdminRoomsPage() {
                     <span>{uploadingImg ? "..." : "Unggah"}</span>
                     <input
                       type="file"
-                      accept=".jpg,.jpeg,.png,.webp"
+                      accept="image/*"
                       onChange={handleRoomImageUpload}
                       className="hidden"
                       disabled={uploadingImg}

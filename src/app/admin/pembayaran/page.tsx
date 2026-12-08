@@ -335,7 +335,8 @@ export default function AdminPaymentsPage() {
           <div className="animate-modal-enter grid max-h-[90vh] w-full max-w-4xl grid-cols-1 overflow-hidden rounded-3xl bg-white md:grid-cols-2">
             {/* Left: Proof Image/PDF (zoomable) */}
             <div className="relative flex flex-col items-center justify-center overflow-auto bg-[#111315] p-4">
-              {selected.proofUrl.endsWith(".pdf") ? (
+              {selected.proofUrl.endsWith(".pdf") ||
+              selected.proofUrl.startsWith("data:application/pdf") ? (
                 <a
                   href={selected.proofUrl}
                   target="_blank"

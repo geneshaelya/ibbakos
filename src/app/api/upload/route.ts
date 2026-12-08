@@ -19,6 +19,14 @@ const ALLOWED_PROOF_MIMES: Record<string, string> = {
   "application/pdf": ".pdf",
 };
 
+const MIME_BY_EXT: Record<string, string> = {
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".png": "image/png",
+  ".webp": "image/webp",
+  ".pdf": "application/pdf",
+};
+
 export async function POST(req: NextRequest) {
   try {
     const user = await getSessionUser();
@@ -47,8 +55,12 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    // Fallback to extension if mobile browser leaves file.type empty
+    const rawExt = path.extname(file.name || "").toLowerCase();
+    const resolvedMime = file.type || MIME_BY_EXT[rawExt] || "";
+
     const allowedMap = kind === "proof" ? ALLOWED_PROOF_MIMES : ALLOWED_IMAGE_MIMES;
-    const ext = allowedMap[file.type];
+    const ext = allowedMap[resolvedMime];
 
     if (!ext) {
       return NextResponse.json(
@@ -66,33 +78,54 @@ export async function POST(req: NextRequest) {
     const buffer = Buffer.from(bytes);
     const filename = `${Date.now()}-${crypto.randomBytes(8).toString("hex")}${ext}`;
 
-    // Gunakan Vercel Blob di production jika BLOB_READ_WRITE_TOKEN tersedia
+    // 1. Gunakan Vercel Blob jika BLOB_READ_WRITE_TOKEN tersedia
     if (process.env.BLOB_READ_WRITE_TOKEN) {
       const blob = await put(`ibba-kos/${filename}`, buffer, {
         access: "public",
-        contentType: file.type,
+        contentType: resolvedMime,
       });
 
       return NextResponse.json({
         url: blob.url,
         filename,
         size: file.size,
-        mimeType: file.type,
+        mimeType: resolvedMime,
       });
     }
 
-    const uploadDir = path.join(process.cwd(), "uploads");
-    await fs.mkdir(uploadDir, { recursive: true });
+    // 2. Di Vercel tanpa Blob token (filesystem read-only), kembalikan Data URL agar tersimpan langsung di DB
+    if (process.env.VERCEL === "1") {
+      const dataUrl = `data:${resolvedMime};base64,${buffer.toString("base64")}`;
+      return NextResponse.json({
+        url: dataUrl,
+        filename,
+        size: file.size,
+        mimeType: resolvedMime,
+      });
+    }
 
-    const filepath = path.join(uploadDir, filename);
-    await fs.writeFile(filepath, buffer);
+    // 3. Lingkungan lokal / VPS: simpan ke folder uploads/ (fallback Data URL jika read-only)
+    try {
+      const uploadDir = path.join(process.cwd(), "uploads");
+      await fs.mkdir(uploadDir, { recursive: true });
+      const filepath = path.join(uploadDir, filename);
+      await fs.writeFile(filepath, buffer);
 
-    return NextResponse.json({
-      url: `/api/uploads/${filename}`,
-      filename,
-      size: file.size,
-      mimeType: file.type,
-    });
+      return NextResponse.json({
+        url: `/api/uploads/${filename}`,
+        filename,
+        size: file.size,
+        mimeType: resolvedMime,
+      });
+    } catch {
+      const dataUrl = `data:${resolvedMime};base64,${buffer.toString("base64")}`;
+      return NextResponse.json({
+        url: dataUrl,
+        filename,
+        size: file.size,
+        mimeType: resolvedMime,
+      });
+    }
   } catch (err) {
     console.error("Upload error:", err);
     return NextResponse.json(
