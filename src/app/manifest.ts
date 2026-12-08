@@ -2,15 +2,15 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Ibba Kos Makassar",
+    name: "Ibba Kos",
     short_name: "Ibba Kos",
-    description:
-      "Cek ketersediaan kamar, portal penghuni, dan pengelolaan Ibba Kos Makassar.",
-    start_url: "/",
+    description: "Portal Penghuni & Pengelola Ibba Kos",
+    start_url: "/login",
+    scope: "/",
     display: "standalone",
-    background_color: "#FAFAFA",
+    orientation: "portrait",
+    background_color: "#F8F7F4",
     theme_color: "#C85A32",
-    orientation: "portrait-primary",
     icons: [
       {
         src: "/icons/icon-192.png",
@@ -25,15 +25,10 @@ export default function manifest(): MetadataRoute.Manifest {
         purpose: "any",
       },
       {
-        src: "/icons/icon-maskable-512.png",
+        src: "/icons/icon-512.png",
         sizes: "512x512",
         type: "image/png",
         purpose: "maskable",
-      },
-      {
-        src: "/icons/icon.svg",
-        sizes: "any",
-        type: "image/svg+xml",
       },
     ],
   };
