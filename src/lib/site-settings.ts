@@ -17,10 +17,10 @@ export interface SiteSettingsData {
 
 export const DEFAULT_SITE_SETTINGS: SiteSettingsData = {
   brandName: "Ibba Kos",
-  brandSubtitle: "BTP • Moncongloe, Makassar",
-  heroTitle: "Kos tenang dan bersih di kawasan BTP Makassar.",
+  brandSubtitle: "Kos Khusus Wanita • Dekat Kampus 2 PNUP Makassar",
+  heroTitle: "Kos khusus wanita yang tenang & dekat Kampus 2 PNUP.",
   heroDescription:
-    "Ibba Kos terletak di Jl. Nipah 4, Lorong 1 BTP, Moncongloe. Lingkungan nyaman untuk mahasiswa dan pekerja, dilengkapi kamar mandi dalam, kasur, lemari bercermin, dan token listrik masing-masing kamar.",
+    "Ibba Kos khusus wanita berlokasi di Jl. Nipah 4, Lorong 1 BTP, Moncongloe — dekat Kampus 2 Politeknik Negeri Ujung Pandang. Semua 10 kamar memiliki fasilitas seragam: kamar mandi dalam, kasur, lemari bercermin, halaman parkir luas, CCTV, area jemur bersama, sampah gratis, dan token listrik pribadi.",
   ratingLabel: "4,5 (8 ulasan Google)",
   reviewQuote:
     "Ibba kost nyaman, lingkungan cukup tenang, dan lokasinya strategis. Cocok untuk mahasiswa, serta akses ke kebutuhan sehari-hari cukup mudah. Semoga kebersihan dan fasilitasnya tetap terjaga.",

@@ -154,6 +154,9 @@ export default function RoomDetailClient({
                 <span className="rounded-full bg-[#C85A32]/10 px-3 py-1 text-xs font-semibold text-[#C85A32]">
                   {room.type}
                 </span>
+                <span className="rounded-full bg-[#111315]/5 px-3 py-1 text-xs font-semibold text-[#111315]">
+                  Khusus Wanita
+                </span>
               </div>
 
               <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-[#111315]">
@@ -162,6 +165,10 @@ export default function RoomDetailClient({
               <p className="mt-3 text-sm leading-relaxed text-[#525866] sm:text-base">
                 {room.description}
               </p>
+
+              <div className="mt-4 rounded-xl border border-amber-200/80 bg-amber-50/70 px-3.5 py-2.5 text-xs text-amber-900">
+                <strong>Ketentuan Kos:</strong> Khusus wanita &bull; Dekat Kampus 2 Politeknik Negeri Ujung Pandang &bull; Jam berkunjung tamu maksimal pukul <strong>22.00 WITA (10 malam)</strong>.
+              </div>
 
               <div className="mt-6 border-t border-black/[0.06] pt-6">
                 <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#111315]">

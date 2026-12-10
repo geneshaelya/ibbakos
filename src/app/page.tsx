@@ -10,6 +10,9 @@ import {
   Star,
   ExternalLink,
   Quote,
+  Clock,
+  Car,
+  Trash2,
 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { syncExpiredContracts } from "@/lib/contracts";
@@ -91,6 +94,9 @@ export default async function HomePage() {
                   {availableCount > 0
                     ? `${availableCount} Kamar Siap Huni`
                     : "Semua Kamar Sedang Terisi"}
+                </span>
+                <span className="inline-flex items-center rounded-full bg-[#C85A32]/12 px-3 py-1.5 text-xs font-bold text-[#C85A32]">
+                  Khusus Wanita &bull; Dekat Kampus 2 PNUP
                 </span>
                 <a
                   href={settings.googleMapsUrl}
@@ -265,32 +271,37 @@ export default async function HomePage() {
               </div>
             </div>
 
-            {/* Standard Facilities */}
+            {/* Standard Facilities & Rules */}
             <div className="flex flex-col justify-between rounded-3xl border border-black/[0.08] bg-white p-6 sm:p-7 lg:col-span-5">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-widest text-[#C85A32]">
-                  Fasilitas &amp; Kenyamanan
+                  Fasilitas &amp; Aturan Kos
                 </p>
                 <h2 className="mt-1.5 text-xl font-bold tracking-tight text-[#111315]">
-                  Lingkungan tenang, akses harian mudah.
+                  Khusus wanita, dekat Kampus 2 Politeknik Negeri Ujung Pandang.
                 </h2>
 
                 <div className="mt-5 space-y-3">
                   {[
                     {
+                      icon: Car,
+                      title: "Halaman Parkir Luas & CCTV",
+                      desc: "Area parkir luas dan terpantau CCTV untuk keamanan kendaraan penghuni.",
+                    },
+                    {
+                      icon: Trash2,
+                      title: "Area Jemur Gabung & Sampah Gratis",
+                      desc: "Tersedia area jemur bersama yang rapi serta layanan angkut sampah gratis.",
+                    },
+                    {
                       icon: Zap,
-                      title: "Token Listrik Pribadi per Kamar",
-                      desc: "Pemakaian listrik transparan dan mandiri langsung di setiap pintu kamar.",
+                      title: "Fasilitas Seragam di Semua 10 Kamar",
+                      desc: "Kamar mandi dalam, kasur & bantal, lemari 2 pintu + cermin, WiFi, dan token listrik pribadi.",
                     },
                     {
-                      icon: Wifi,
-                      title: "Akses WiFi & Sirkulasi Udara Baik",
-                      desc: "Dilengkapi jendela kaca jungkit serta area teras yang asri dan terang.",
-                    },
-                    {
-                      icon: ShieldCheck,
-                      title: "Dekat Kebutuhan Sehari-hari",
-                      desc: "Akses mudah dari kawasan BTP Makassar, cocok untuk mahasiswa dan karyawan.",
+                      icon: Clock,
+                      title: "Jam Berkunjung Sampai Pukul 22.00 WITA",
+                      desc: "Demi kenyamanan dan keamanan penghuni khusus wanita, jam berkunjung dibatasi hingga pukul 10 malam.",
                     },
                   ].map((item) => {
                     const Icon = item.icon;

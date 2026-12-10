@@ -28,11 +28,11 @@ export default function AdminRoomsPage() {
   const [editingId, setEditingId] = useState<string | null>(null);
 
   const [roomNumber, setRoomNumber] = useState("");
-  const [type, setType] = useState("Deluxe AC");
+  const [type, setType] = useState("Standard");
   const [floor, setFloor] = useState("1");
-  const [priceMonthly, setPriceMonthly] = useState("1500000");
+  const [priceMonthly, setPriceMonthly] = useState("1000000");
   const [facilities, setFacilities] = useState(
-    "AC Split, Kamar Mandi Dalam, WiFi 100 Mbps, Kasur Queen"
+    "Kamar Mandi Dalam, Kasur & Bantal, Lemari 2 Pintu + Cermin, Jendela Kaca Jungkit, Token Listrik Pribadi, WiFi, Halaman Parkir Luas, CCTV, Area Jemur Gabung, Sampah Gratis"
   );
   const [description, setDescription] = useState("");
   const [images, setImages] = useState<string[]>(["/images/rooms/kamar-utama.jpg"]);
@@ -63,10 +63,12 @@ export default function AdminRoomsPage() {
   function openCreate() {
     setEditingId(null);
     setRoomNumber("");
-    setType("Deluxe AC");
+    setType("Standard");
     setFloor("1");
-    setPriceMonthly("1500000");
-    setFacilities("AC Split, Kamar Mandi Dalam, WiFi 100 Mbps, Kasur Queen");
+    setPriceMonthly("1000000");
+    setFacilities(
+      "Kamar Mandi Dalam, Kasur & Bantal, Lemari 2 Pintu + Cermin, Jendela Kaca Jungkit, Token Listrik Pribadi, WiFi, Halaman Parkir Luas, CCTV, Area Jemur Gabung, Sampah Gratis"
+    );
     setDescription("");
     setImages(["/images/rooms/kamar-utama.jpg"]);
     setError("");

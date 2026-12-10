@@ -33,136 +33,137 @@ async function main() {
     },
   });
 
-  // Create 6 rooms with real Ibba Kos Makassar photos & details
+  // Unified facilities shared across all 10 rooms
+  const STANDARD_FACILITIES = JSON.stringify([
+    "Kamar Mandi Dalam",
+    "Kasur & Bantal",
+    "Lemari 2 Pintu + Cermin",
+    "Jendela Kaca Jungkit",
+    "Token Listrik Pribadi",
+    "WiFi",
+    "Halaman Parkir Luas",
+    "CCTV",
+    "Area Jemur Gabung",
+    "Sampah Gratis",
+  ]);
+
+  const STANDARD_IMAGES = JSON.stringify([
+    "/images/rooms/kamar-utama.jpg",
+    "/images/rooms/kamar-depan.jpg",
+    "/images/rooms/kamar-mandi.jpg",
+  ]);
+
+  // Create 10 rooms (5 Lantai 1, 5 Lantai 2) with identical facilities
   const roomsData = [
     {
       roomNumber: "101",
-      type: "Deluxe",
+      type: "Standard",
       floor: 1,
-      priceMonthly: 1100000,
+      priceMonthly: 1000000,
       status: "dihuni",
-      facilities: JSON.stringify([
-        "Kamar Mandi Dalam",
-        "Kasur & Bantal",
-        "Lemari 2 Pintu + Cermin",
-        "Jendela Kaca Jungkit",
-        "Token Listrik Pribadi",
-        "WiFi",
-      ]),
+      facilities: STANDARD_FACILITIES,
       description:
-        "Kamar luas dan terang dengan lantai keramik marmer putih, lemari 2 pintu bercermin, jendela sirkulasi udara, dan kamar mandi dalam pribadi.",
-      images: JSON.stringify([
-        "/images/rooms/kamar-utama.jpg",
-        "/images/rooms/kamar-depan.jpg",
-        "/images/rooms/kamar-mandi.jpg",
-      ]),
+        "Kamar khusus wanita di lantai 1, dekat Kampus 2 Politeknik Negeri Ujung Pandang. Dilengkapi lantai keramik marmer putih, kamar mandi dalam, kasur, lemari bercermin, dan token listrik pribadi.",
+      images: STANDARD_IMAGES,
     },
     {
       roomNumber: "102",
-      type: "Deluxe",
+      type: "Standard",
       floor: 1,
-      priceMonthly: 1100000,
+      priceMonthly: 1000000,
       status: "kosong",
-      facilities: JSON.stringify([
-        "Kamar Mandi Dalam",
-        "Kasur & Bantal",
-        "Lemari 2 Pintu + Cermin",
-        "Jendela Kaca Jungkit",
-        "Token Listrik Pribadi",
-        "WiFi",
-      ]),
+      facilities: STANDARD_FACILITIES,
       description:
-        "Kamar siap huni dengan lingkungan tenang di area BTP / Moncongloe Makassar. Sudah dilengkapi kasur, lemari bercermin, dan kamar mandi dalam bersih.",
-      images: JSON.stringify([
-        "/images/rooms/kamar-utama.jpg",
-        "/images/rooms/kamar-depan.jpg",
-        "/images/rooms/kamar-mandi.jpg",
-      ]),
+        "Kamar siap huni khusus wanita di lantai 1, dekat Kampus 2 PNUP. Lingkungan tenang, akses parkir luas, CCTV, area jemur bersama, dan sampah gratis.",
+      images: STANDARD_IMAGES,
     },
     {
       roomNumber: "103",
       type: "Standard",
       floor: 1,
-      priceMonthly: 900000,
+      priceMonthly: 1000000,
       status: "kosong",
-      facilities: JSON.stringify([
-        "Kamar Mandi Dalam",
-        "Kasur Nyaman",
-        "Lemari Pakaian",
-        "Token Listrik Pribadi",
-        "WiFi",
-      ]),
+      facilities: STANDARD_FACILITIES,
       description:
-        "Pilihan kamar bersih dan nyaman untuk mahasiswa maupun pekerja di Makassar, akses mudah ke kebutuhan sehari-hari.",
-      images: JSON.stringify([
-        "/images/rooms/kamar-depan.jpg",
-        "/images/rooms/kamar-utama.jpg",
-        "/images/rooms/kamar-mandi.jpg",
-      ]),
+        "Kamar khusus wanita di lantai 1 dengan pencahayaan alami, jendela kaca jungkit, kamar mandi dalam bersih, dan fasilitas lengkap seragam.",
+      images: STANDARD_IMAGES,
+    },
+    {
+      roomNumber: "104",
+      type: "Standard",
+      floor: 1,
+      priceMonthly: 1000000,
+      status: "kosong",
+      facilities: STANDARD_FACILITIES,
+      description:
+        "Kamar khusus wanita di lantai 1, cocok untuk mahasiswi Kampus 2 PNUP maupun karyawati. Halaman parkir luas, CCTV, dan layanan sampah gratis.",
+      images: STANDARD_IMAGES,
+    },
+    {
+      roomNumber: "105",
+      type: "Standard",
+      floor: 1,
+      priceMonthly: 1000000,
+      status: "kosong",
+      facilities: STANDARD_FACILITIES,
+      description:
+        "Kamar khusus wanita di lantai 1 dengan fasilitas lengkap: kamar mandi dalam, kasur & bantal, lemari 2 pintu bercermin, dan token listrik pribadi.",
+      images: STANDARD_IMAGES,
     },
     {
       roomNumber: "201",
-      type: "Deluxe Plus",
+      type: "Standard",
       floor: 2,
-      priceMonthly: 1350000,
+      priceMonthly: 1000000,
       status: "dihuni",
-      facilities: JSON.stringify([
-        "AC",
-        "Kamar Mandi Dalam",
-        "Kasur & Bantal",
-        "Lemari 2 Pintu + Cermin",
-        "Token Listrik Pribadi",
-        "WiFi",
-      ]),
+      facilities: STANDARD_FACILITIES,
       description:
-        "Kamar lantai 2 yang lebih tenang dengan sirkulasi udara baik, pendingin ruangan, dan kamar mandi dalam pribadi.",
-      images: JSON.stringify([
-        "/images/rooms/kamar-utama.jpg",
-        "/images/rooms/kamar-mandi.jpg",
-        "/images/rooms/kamar-depan.jpg",
-      ]),
+        "Kamar khusus wanita di lantai 2 yang tenang dengan sirkulasi udara baik, kamar mandi dalam pribadi, dan akses mudah ke area jemur bersama.",
+      images: STANDARD_IMAGES,
     },
     {
       roomNumber: "202",
-      type: "Deluxe",
+      type: "Standard",
       floor: 2,
-      priceMonthly: 1150000,
+      priceMonthly: 1000000,
       status: "kosong",
-      facilities: JSON.stringify([
-        "Kamar Mandi Dalam",
-        "Kasur & Bantal",
-        "Lemari 2 Pintu + Cermin",
-        "Jendela Kaca Jungkit",
-        "Token Listrik Pribadi",
-        "WiFi",
-      ]),
+      facilities: STANDARD_FACILITIES,
       description:
-        "Unit lantai 2 siap huni dengan pencahayaan alami, lantai marmer putih bersih, dan akses parkir aman.",
-      images: JSON.stringify([
-        "/images/rooms/kamar-depan.jpg",
-        "/images/rooms/kamar-utama.jpg",
-        "/images/rooms/kamar-mandi.jpg",
-      ]),
+        "Unit lantai 2 siap huni khusus wanita, dekat Kampus 2 PNUP Makassar. Lantai keramik marmer bersih, WiFi, CCTV, dan parkir luas.",
+      images: STANDARD_IMAGES,
     },
     {
       roomNumber: "203",
       type: "Standard",
       floor: 2,
-      priceMonthly: 950000,
+      priceMonthly: 1000000,
       status: "dihuni",
-      facilities: JSON.stringify([
-        "Kamar Mandi Dalam",
-        "Kasur Nyaman",
-        "Lemari Pakaian",
-        "Token Listrik Pribadi",
-        "WiFi",
-      ]),
+      facilities: STANDARD_FACILITIES,
       description:
-        "Kamar tenang di lantai 2, cocok untuk mahasiswa sekitar Tamalanrea & Moncongloe.",
-      images: JSON.stringify([
-        "/images/rooms/kamar-utama.jpg",
-        "/images/rooms/kamar-mandi.jpg",
-      ]),
+        "Kamar tenang khusus wanita di lantai 2, nyaman untuk belajar dan istirahat dengan jam berkunjung tamu maksimal pukul 22.00 WITA.",
+      images: STANDARD_IMAGES,
+    },
+    {
+      roomNumber: "204",
+      type: "Standard",
+      floor: 2,
+      priceMonthly: 1000000,
+      status: "kosong",
+      facilities: STANDARD_FACILITIES,
+      description:
+        "Kamar siap huni khusus wanita di lantai 2 dengan fasilitas seragam: kamar mandi dalam, lemari bercermin, kasur, WiFi, dan sampah gratis.",
+      images: STANDARD_IMAGES,
+    },
+    {
+      roomNumber: "205",
+      type: "Standard",
+      floor: 2,
+      priceMonthly: 1000000,
+      status: "kosong",
+      facilities: STANDARD_FACILITIES,
+      description:
+        "Kamar khusus wanita di lantai 2, dekat Kampus 2 Politeknik Negeri Ujung Pandang. Bersih, aman dengan CCTV, dan halaman parkir luas.",
+      images: STANDARD_IMAGES,
     },
   ];
 

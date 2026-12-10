@@ -9,9 +9,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Ibba Kos Makassar — Kos Nyaman di BTP / Moncongloe",
+  title: "Ibba Kos Makassar — Kos Khusus Wanita Dekat Kampus 2 PNUP",
   description:
-    "Temukan kamar kos siap huni di Ibba Kos Makassar (Jl. Nipah 4, Lorong 1 BTP, Moncongloe). Cek ketersediaan kamar secara real-time, kamar mandi dalam, dan kontak pengelola langsung.",
+    "Kos khusus wanita di Jl. Nipah 4, Lorong 1 BTP, Moncongloe, Makassar — dekat Kampus 2 Politeknik Negeri Ujung Pandang. 10 kamar fasilitas lengkap, parkir luas, CCTV, area jemur, dan sampah gratis.",
   applicationName: "Ibba Kos",
   appleWebApp: {
     capable: true,
@@ -26,9 +26,9 @@ export const metadata: Metadata = {
     apple: "/icons/apple-touch-icon.png",
   },
   openGraph: {
-    title: "Ibba Kos Makassar — Kos Nyaman & Strategis",
+    title: "Ibba Kos Makassar — Kos Khusus Wanita Dekat Kampus 2 PNUP",
     description:
-      "Cek ketersediaan kamar kos secara real-time di Ibba Kos Makassar, lengkap dengan foto asli kamar dan kontak pengelola.",
+      "Cek ketersediaan 10 kamar kos khusus wanita di BTP / Moncongloe Makassar, dekat Kampus 2 Politeknik Negeri Ujung Pandang.",
     type: "website",
     locale: "id_ID",
   },
